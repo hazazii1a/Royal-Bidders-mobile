@@ -1,0 +1,30 @@
+{
+  "name": "Royal Bidders",
+  "short_name": "Royal Bidders",
+  "description": "A high-stakes bidding game of strategy and chance.",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#131429",
+  "theme_color": "#E7B834",
+  "icons": [
+    {
+      "src": "/res/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/res/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/res/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "categories": ["games", "entertainment"],
+  "lang": "en"
+}

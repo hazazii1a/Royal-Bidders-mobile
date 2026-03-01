@@ -1,0 +1,185 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== Mobile / PWA Optimizations ===== */
+html {
+  /* Prevent text size adjustment on orientation change */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html, body {
+  /* Use dynamic viewport height to account for mobile browser chrome */
+  min-height: 100dvh;
+  overscroll-behavior: none;
+}
+
+/* Prevent pull-to-refresh and bounce scrolling on iOS */
+body {
+  overscroll-behavior-y: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Remove tap highlight on all interactive elements */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent accidental text selection during gameplay */
+.game-area {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Safe area padding for notch / home indicator devices */
+.safe-area-top    { padding-top:    env(safe-area-inset-top); }
+.safe-area-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.safe-area-left   { padding-left:   env(safe-area-inset-left); }
+.safe-area-right  { padding-right:  env(safe-area-inset-right); }
+/* ======================================= */
+
+
+@layer base {
+  :root {
+    --background: 0 0% 98%; /* Off-white */
+    --foreground: 231 39% 15%; /* Dark Indigo */
+    --card: 0 0% 100%;
+    --card-foreground: 231 39% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 231 39% 15%;
+    --primary: 45 86% 55%; /* Gold */
+    --primary-foreground: 231 39% 15%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 231 39% 15%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 231 39% 45%;
+    --accent: 45 86% 55%; /* Gold */
+    --accent-foreground: 231 39% 15%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 45 86% 55%;
+    --chart-1: 45 86% 55%; /* Gold */
+    --chart-2: 231 39% 55%; /* Lighter Indigo */
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 231 39% 12%; /* Even Darker Indigo */
+    --foreground: 220 20% 95%; /* Light Gray/Off-white */
+    --card: 231 39% 10%; /* Darker Card */
+    --card-foreground: 220 20% 95%;
+    --popover: 231 39% 6%;
+    --popover-foreground: 220 20% 95%;
+    --primary: 45 86% 55%; /* Gold */
+    --primary-foreground: 231 39% 10%; /* Dark Indigo for text on gold buttons */
+    --secondary: 231 39% 25%; /* Muted Indigo */
+    --secondary-foreground: 220 20% 95%;
+    --muted: 231 39% 25%;
+    --muted-foreground: 230 20% 65%;
+    --accent: 45 86% 55%; /* Gold */
+    --accent-foreground: 231 39% 10%; /* Dark Indigo for text on gold accents */
+    --destructive: 0 72% 51%; /* A brighter red */
+    --destructive-foreground: 220 20% 95%;
+    --border: 231 20% 30%; /* Muted Indigo Border */
+    --input: 231 20% 30%;
+    --ring: 45 86% 55%; /* Gold */
+    --chart-1: 45 86% 55%; /* Gold */
+    --chart-2: 231 39% 55%; /* Lighter Indigo */
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html[dir="rtl"] body {
+    @apply font-arabic;
+  }
+}
+
+/* ===== تحسينات أداء البطاقات - Performance Improvements ===== */
+.card-flip-container {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    -moz-backface-visibility: hidden;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+}
+
+
+/* تحسين أداء الصور */
+.card-flip-container img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+/* Animation للتوزيع */
+@keyframes deal-card {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.card-deal-animation {
+    animation: deal-card 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* تحسين الـ Avatar Speaking Animation */
+@keyframes pulse-and-breathe {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+.animate-pulse-and-breathe {
+    animation: pulse-and-breathe 1.5s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+
+/* تحسين الـ Loading States */
+.loading-shimmer {
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
